@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kfz Handel Tariko - Ablauf Schritt-Variationen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #5c2b13;
+            --secondary-color: #c89b63;
+            --background-color: #f8fafc;
+            --white-color: #fff;
+            --dark-color: #111827;
+            --text-primary: #1f2937;
+            --text-secondary: #4b5563;
+            --border-light: #e5e7eb;
+            --box-shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+            --box-shadow-md: 0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -2px rgba(0,0,0,0.02);
+            --box-shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.08), 0 10px 10px -5px rgba(0,0,0,0.03);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text-primary);
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .playground-header {
+            text-align: center;
+            margin-bottom: 80px;
+            padding-bottom: 40px;
+            border-bottom: 2px dashed #cbd5e1;
+        }
+
+        .playground-header h1 {
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            letter-spacing: -0.02em;
+        }
+
+        .playground-header p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 25px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background-color: #824121;
+            transform: translateY(-2px);
+        }
+
+        /* Variation Container wrapper */
+        .variation-box {
+            background-color: var(--white-color);
+            border-radius: 16px;
+            padding: 60px 40px;
+            margin-bottom: 80px;
+            box-shadow: var(--box-shadow-md);
+            border: 1px solid var(--border-light);
+            position: relative;
+        }
+
+        .variation-label {
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            background-color: var(--secondary-color);
+            color: var(--white-color);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: var(--box-shadow-sm);
+        }
+
+        /* Common Section Header for variations */
+        .v-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .v-tag {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+        .v-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--dark-color);
+            margin-bottom: 12px;
+            letter-spacing: -0.015em;
+        }
+        .v-desc {
+            font-size: 15.5px;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Grid utilities */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        @media (max-width: 992px) {
+            .grid-3 {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .variation-box {
+                padding: 40px 20px;
+            }
+        }
+
+        /* SVG utilities */
+        .icon-svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* ==========================================================
+           VARIATION 1: The Modern Glassmorphic Cards (Split Header)
+           ========================================================== */
+        .v1-card {
+            background-color: #fafbfc;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s ease;
+        }
+        .v1-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(92, 43, 19, 0.2);
+            box-shadow: var(--box-shadow-lg);
+            background-color: var(--white-color);
+        }
+        .v1-card::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            height: 0;
+            background-color: var(--secondary-color);
+            transition: height 0.35s ease;
+        }
+        .v1-card:hover::after {
+            height: 100%;
+        }
+        .v1-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .v1-badge {
+            width: 32px;
+            height: 32px;
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            transition: background-color 0.3s ease;
+        }
+        .v1-card:hover .v1-badge {
+            background-color: var(--secondary-color);
+        }
+        .v1-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--dark-color);
+        }
+        .v1-icon-container {
+            width: 44px;
+            height: 44px;
+            background-color: rgba(92, 43, 19, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            transition: all 0.35s ease;
+        }
+        .v1-card:hover .v1-icon-container {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            transform: scale(1.08) rotate(8deg);
+        }
+        .v1-text {
+            font-size: 14.5px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ==========================================================
+           VARIATION 2: The Timeline Process Line (Connected Nodes)
+           ========================================================== */
+        .v2-timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        .v2-timeline::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 15%;
+            right: 15%;
+            height: 4px;
+            background-color: var(--border-light);
+            z-index: 1;
+        }
+        .v2-node-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        .v2-node {
+            width: 80px;
+            height: 80px;
+            background-color: var(--white-color);
+            border: 4px solid var(--border-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            box-shadow: var(--box-shadow-sm);
+            transition: all 0.4s ease;
+        }
+        .v2-node-wrapper:hover .v2-node {
+            border-color: var(--secondary-color);
+            color: var(--white-color);
+            background-color: var(--secondary-color);
+            transform: scale(1.1) translateY(-4px);
+            box-shadow: 0 10px 20px rgba(200, 155, 99, 0.25);
+        }
+        .v2-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+        .v2-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            max-width: 280px;
+        }
+        @media (max-width: 992px) {
+            .v2-timeline::before {
+                display: none;
+            }
+        }
+
+        /* ==========================================================
+           VARIATION 3: The Left-Aligned Row Layout (Horizontal List)
+           ========================================================== */
+        .v3-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        .v3-row {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background-color: #fafbfc;
+            border: 1px solid var(--border-light);
+            padding: 25px 35px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        .v3-row:hover {
+            border-color: var(--secondary-color);
+            transform: translateX(10px);
+            background-color: var(--white-color);
+            box-shadow: var(--box-shadow-md);
+        }
+        .v3-number {
+            font-size: 54px;
+            font-weight: 900;
+            color: rgba(92, 43, 19, 0.1);
+            line-height: 1;
+            transition: color 0.3s ease;
+        }
+        .v3-row:hover .v3-number {
+            color: var(--secondary-color);
+        }
+        .v3-icon-box {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(92, 43, 19, 0.06);
+            color: var(--primary-color);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .v3-content {
+            flex: 1;
+        }
+        .v3-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+        .v3-text {
+            font-size: 14.5px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        @media (max-width: 768px) {
+            .v3-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+                padding: 25px;
+            }
+        }
+
+        /* ==========================================================
+           VARIATION 4: The Huge Subtle Background Numbers
+           ========================================================== */
+        .v4-card {
+            background-color: var(--white-color);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 40px 30px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.35s ease;
+        }
+        .v4-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--box-shadow-lg);
+            border-color: rgba(92, 43, 19, 0.15);
+        }
+        .v4-num {
+            position: absolute;
+            bottom: -20px;
+            right: 0px;
+            font-size: 120px;
+            font-weight: 900;
+            line-height: 1;
+            color: rgba(92, 43, 19, 0.03);
+            user-select: none;
+            transition: all 0.4s ease;
+        }
+        .v4-card:hover .v4-num {
+            color: rgba(200, 155, 99, 0.08);
+            transform: scale(1.05) translateY(-5px);
+        }
+        .v4-icon {
+            width: 48px;
+            height: 48px;
+            background-color: rgba(200, 155, 99, 0.1);
+            color: var(--secondary-color);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+        .v4-card:hover .v4-icon {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+        }
+        .v4-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--dark-color);
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 2;
+        }
+        .v4-text {
+            font-size: 14.5px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ==========================================================
+           VARIATION 5: The Circular Step Rings (Radial Progress)
+           ========================================================== */
+        .v5-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .v5-ring-outer {
+            width: 90px;
+            height: 90px;
+            border: 2px dashed var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-bottom: 25px;
+            transition: all 0.4s ease;
+        }
+        .v5-step:hover .v5-ring-outer {
+            transform: rotate(45deg);
+            border-color: var(--primary-color);
+        }
+        .v5-ring-inner {
+            width: 72px;
+            height: 72px;
+            background-color: rgba(92, 43, 19, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        .v5-step:hover .v5-ring-inner {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            transform: scale(0.9);
+        }
+        .v5-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 28px;
+            height: 28px;
+            background-color: var(--secondary-color);
+            color: var(--white-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 800;
+            box-shadow: var(--box-shadow-sm);
+            transform: rotate(-45deg); /* Counteract parent rotation */
+            transition: all 0.4s ease;
+        }
+        .v5-step:hover .v5-badge {
+            background-color: var(--primary-color);
+            transform: scale(1.1);
+        }
+        .v5-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+        .v5-text {
+            font-size: 14.5px;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            max-width: 300px;
+        }
+
+        /* ==========================================================
+           VARIATION 6: The Connected Chevron Flow (Clip-path arrows)
+           ========================================================== */
+        .v6-grid {
+            display: flex;
+            gap: 15px;
+        }
+        .v6-step {
+            flex: 1;
+            background-color: #fafbfc;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 35px 30px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .v6-step:hover {
+            background-color: var(--white-color);
+            border-color: var(--secondary-color);
+            box-shadow: var(--box-shadow-md);
+            transform: scale(1.02);
+        }
+        /* Arrow indicators between steps */
+        .v6-step:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            color: var(--secondary-color);
+            font-weight: 700;
+            z-index: 10;
+        }
+        .v6-badge {
+            background-color: rgba(200, 155, 99, 0.15);
+            color: var(--secondary-color);
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 800;
+            display: inline-block;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        .v6-step:hover .v6-badge {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+        }
+        .v6-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+        .v6-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+        @media (max-width: 992px) {
+            .v6-grid {
+                flex-direction: column;
+                gap: 25px;
+            }
+            .v6-step:not(:last-child)::after {
+                content: '↓';
+                right: 50%;
+                bottom: -20px;
+                top: auto;
+                transform: translateX(50%);
+            }
+        }
+
+        /* ==========================================================
+           VARIATION 7: Minimalist Gold Accent Cards (Underlined)
+           ========================================================== */
+        .v7-card {
+            background-color: var(--white-color);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 35px 30px;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+        .v7-card:hover {
+            box-shadow: var(--box-shadow-md);
+            border-color: var(--secondary-color);
+        }
+        .v7-number {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--secondary-color);
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+        .v7-line {
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin-bottom: 20px;
+            transition: width 0.35s ease;
+        }
+        .v7-card:hover .v7-line {
+            width: 80px;
+            background-color: var(--secondary-color);
+        }
+        .v7-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--dark-color);
+            margin-bottom: 12px;
+        }
+        .v7-text {
+            font-size: 14.5px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ==========================================================
+           VARIATION 8: Floating Badges & Dark Cards (Contrast theme)
+           ========================================================== */
+        .v8-card {
+            background-color: var(--dark-color);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 14px;
+            padding: 45px 30px 35px;
+            position: relative;
+            margin-top: 20px; /* space for badge */
+            transition: all 0.35s ease;
+        }
+        .v8-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(92, 43, 19, 0.25);
+            border-color: var(--secondary-color);
+        }
+        .v8-badge {
+            position: absolute;
+            top: -24px;
+            left: 30px;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            color: var(--white-color);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 900;
+            box-shadow: 0 8px 16px rgba(92, 43, 19, 0.2);
+            transition: all 0.3s ease;
+        }
+        .v8-card:hover .v8-badge {
+            transform: scale(1.1) rotate(5deg);
+        }
+        .v8-icon-container {
+            color: rgba(255,255,255,0.3);
+            margin-bottom: 20px;
+            transition: color 0.3s ease;
+            text-align: right;
+        }
+        .v8-card:hover .v8-icon-container {
+            color: var(--secondary-color);
+        }
+        .v8-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--white-color);
+            margin-bottom: 12px;
+        }
+        .v8-text {
+            font-size: 14px;
+            color: #9ca3af;
+            line-height: 1.6;
+        }
+
+        /* ==========================================================
+           VARIATION 9: Alternating Column Blocks (Checkerboard)
+           ========================================================== */
+        .v9-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .v9-block {
+            display: flex;
+            background-color: #fafbfc;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.35s ease;
+        }
+        .v9-block:hover {
+            box-shadow: var(--box-shadow-md);
+            border-color: var(--secondary-color);
+            background-color: var(--white-color);
+        }
+        .v9-block-alt {
+            flex-direction: row-reverse;
+        }
+        .v9-num-box {
+            width: 140px;
+            background-color: rgba(92, 43, 19, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 54px;
+            font-weight: 900;
+            color: var(--primary-color);
+            transition: all 0.35s ease;
+            flex-shrink: 0;
+        }
+        .v9-block:hover .v9-num-box {
+            background-color: var(--secondary-color);
+            color: var(--white-color);
+        }
+        .v9-content-box {
+            padding: 30px 40px;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+        .v9-text-wrapper {
+            flex: 1;
+        }
+        .v9-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--dark-color);
+            margin-bottom: 8px;
+        }
+        .v9-text {
+            font-size: 14.5px;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+        .v9-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--white-color);
+            border: 1px solid var(--border-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary-color);
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+        .v9-block:hover .v9-icon {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: scale(1.05);
+        }
+        @media (max-width: 768px) {
+            .v9-block,
+            .v9-block-alt {
+                flex-direction: column;
+            }
+            .v9-num-box {
+                width: 100%;
+                height: 80px;
+            }
+            .v9-content-box {
+                padding: 25px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* ==========================================================
+           VARIATION 10: The Interactive Vertical Step Indicators
+           ========================================================== */
+        .v10-split {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 40px;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .v10-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .v10-tab {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background-color: #fafbfc;
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .v10-tab:hover, .v10-tab.active {
+            border-color: var(--secondary-color);
+            background-color: var(--white-color);
+            box-shadow: var(--box-shadow-sm);
+        }
+        .v10-tab-num {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(92, 43, 19, 0.06);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 800;
+            transition: all 0.3s ease;
+        }
+        .v10-tab:hover .v10-tab-num, .v10-tab.active .v10-tab-num {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+        }
+        .v10-tab-title {
+            font-size: 16px;
+            font-weight: 750;
+            color: var(--dark-color);
+        }
+        .v10-display-box {
+            background-color: #fafbfc;
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            padding: 40px;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--box-shadow-sm);
+        }
+        .v10-display-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background-color: var(--secondary-color);
+        }
+        .v10-display-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(200, 155, 99, 0.15);
+            color: var(--secondary-color);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+        .v10-display-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--dark-color);
+            margin-bottom: 12px;
+        }
+        .v10-display-text {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        @media (max-width: 768px) {
+            .v10-split {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header class="playground-header">
+            <h1>Ablauf Schritt-Variationen</h1>
+            <p>Hier sind 10 verschiedene Design-Konzepte für den Sektion "In 3 einfachen Schritten verkaufen". Klicken Sie auf die Datei oder laden Sie sie im Browser, um das für Sie beste Layout auszuwählen.</p>
+            <a href="index2.html" class="back-btn">
+                <span>← Zurück zur Hauptseite</span>
+            </a>
+        </header>
+
+        <!-- ==========================================================
+             VARIATION 1: The Modern Glassmorphic Cards (Split Header)
+             ========================================================== -->
+        <div class="variation-box">
+            <span class="variation-label">Variante 01: Split-Header Cards</span>
+            <div class="v-header">
+                <span class="v-tag">Ablauf</span>
+                <h2 class="v-title">In 3 einfachen Schritten verkaufen</h2>
+                <p class="v-desc">Unser modernisiertes Standard-Layout mit horizontalen flexiblen Kartenköpfen, Nummern-Badges und gleitenden Seitenakzenten.</p>
+            </div>
+            
+            <div class="grid-3">
+                <div class="v1-card">
+                    <div class="v1-header">
+                        <div class="step-header-left">
+                            <span class="v1-badge">1</span>
+                            <h3 class="v1-title">Kontakt</h3>
+                        </div>
+                        <div class="v1-icon-container">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        </div>
+                    </div>
+                    <p class="v1-text">Rufen Sie uns direkt an, schreiben Sie uns per WhatsApp oder nutzen Sie unser Online-Formular für die Erstdaten.</p>
+                </div>
+
+                <div class="v1-card">
+                    <div class="v1-header">
+                        <div class="step-header-left">
+                            <span class="v1-badge">2</span>
+                            <h3 class="v1-title">Bewertung</h3>
+                        </div>
+                        <div class="v1-icon-container">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                        </div>
+                    </div>
+                    <p class="v1-text">Wir vereinbaren kurzfristig einen Termin und bewerten Ihr Auto absolut kostenfrei und unverbindlich direkt bei Ihnen vor Ort.</p>
+                </div>
+
+                <div class="v1-card">
+                    <div class="v1-header">
+                        <div class="step-header-left">
+                            <span class="v1-badge">3</span>
+                            <h3 class="v1-title">Auszahlung</h3>
+                        </div>
+                        <div class="v1-icon-container">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><path d="M6 14h.01M10 14h.01M14 14h.01M18 14h.01"/></svg>
+                        </div>
+                    </div>
+                    <p class="v1-text">Bei Einigung erhalten Sie Ihr Geld sofort bar oder per Echtzeit-Überweisung. Die Abholung und Abmeldung übernehmen wir kostenfrei.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================================
+             VARIATION 2: The Timeline Process Line (Connected Nodes)
+             ========================================================== -->
+        <div class="variation-box">
+            <span class="variation-label">Variante 02: Timeline Connecting Nodes</span>
+            <div class="v-header">
+                <span class="v-tag">Timeline</span>
+                <h2 class="v-title">Wie funktioniert der Ankauf?</h2>
+                <p class="v-desc">Eine klassische Prozess-Timeline mit kreisförmigen Nodes, die durch eine durchgehende Linie verbunden sind. Fokussiert auf logischen Fluss.</p>
+            </div>
+            
+            <div class="grid-3 v2-timeline">
+                <div class="v2-node-wrapper">
+                    <div class="v2-node">1</div>
+                    <h3 class="v2-title">Auto bewerten</h3>
+                    <p class="v2-text">Geben Sie Ihre Fahrzeugdaten ein oder rufen Sie uns direkt an, um ein erstes Angebot zu erhalten.</p>
+                </div>
+
+                <div class="v2-node-wrapper">
+                    <div class="v2-node">2</div>
+                    <h3 class="v2-title">Angebot erhalten</h3>
+                    <p class="v2-text">Wir besichtigen das Auto vor Ort und nennen Ihnen den finalen, fairen Ankaufspreis.</p>
+                </div>
+
+                <div class="v2-node-wrapper">
+                    <div class="v2-node">3</div>
+                    <h3 class="v2-title">Geld & Übergabe</h3>
+                    <p class="v2-text">Sie erhalten den Kaufbetrag sofort in bar oder per Blitzüberweisung. Wir holen das Auto kostenlos ab.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================================
+             VARIATION 3: The Left-Aligned Row Layout (Horizontal List)
+             ========================================================== -->
+        <div class="variation-box">
+            <span class="variation-label">Variante 03: Horizontal Lists (Zick-Zack-Ersatz)</span>
+            <div class="v-header">
+                <span class="v-tag">Reihenfolge</span>
+                <h2 class="v-title">Schnell, Sicher, Bequem</h2>
+                <p class="v-desc">Untereinander gestapelte Reihen, perfekt für detaillierte Textbeschreibungen mit großen transparenten Indexnummern.</p>
+            </div>
+            
+            <div class="v3-list">
+                <div class="v3-row">
+                    <span class="v3-number">01</span>
+                    <div class="v3-icon-box">
+                        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </div>
+                    <div class="v3-content">
+                        <h3 class="v3-title">Unverbindliche Kontaktaufnahme</h3>
+                        <p class="v3-text">Senden Sie uns Ihre Fahrzeugdaten über unser einfaches Formular oder rufen Sie uns direkt an. Wir bearbeiten Ihre Anfrage umgehend.</p>
+                    </div>
+                </div>
+
+                <div class="v3-row">
+                    <span class="v3-number">02</span>
+                    <div class="v3-icon-box">
+                        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                    </div>
+                    <div class="v3-content">
+                        <h3 class="v3-title">Kostenlose Fahrzeugbewertung vor Ort</h3>
+                        <p class="v3-text">Unser Experte kommt direkt zu Ihnen nach Hause oder ins Büro, begutachtet das Auto fachmännisch und macht Ihnen ein direktes Angebot.</p>
+                    </div>
+                </div>
+
+                <div class="v3-row">
+                    <span class="v3-number">03</span>
+                    <div class="v3-icon-box">
+                        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><path d="M6 14h.01M10 14h.01M14 14h.01M18 14h.01"/></svg>
+                    </div>
+                    <div class="v3-content">
+                        <h3 class="v3-title">Direkte Bezahlung & Abtransport</h3>
+                        <p class="v3-text">Bei Verkauf erhalten Sie Ihr Geld sofort bar oder per Banküberweisung. Die Abholung und offizielle Abmeldung ist für Sie komplett kostenlos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================================
+             VARIATION 4: The Huge Subtle Background Numbers
+             ========================================================== -->
+        <div class="variation-box">
+            <span class="variation-label">Variante 04: Asymmetric Background Numbers</span>
+            <div class="v-header">
+                <span class="v-tag">Minimalistisch</span>
+                <h2 class="v-title">So einfach funktioniert es</h2>
+                <p class="v-desc">Sehr sauberer, typografischer Look mit riesigen Nummern im Kasten-Hintergrund, die auf Hover an Deckkraft gewinnen.</p>
+            </div>
+            
+            <div class="grid-3">
+                <div class="v4-card">
+                    <span class="v4-num">01</span>
+                    <div class="v4-icon">
+                        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </div>
+                    <h3 class="v4-title">Daten eingeben</h3>
+                    <p class="v4-text">Tragen Sie Ihre Fahrzeugdaten ein oder rufen Sie an. Die Anfrage dauert weniger als 2 Minuten.</p>
+                </div>
+
+                <div class="v4-card">
+                    <span class="v4-num">02</span>
+                    <div class="v4-icon">
+                        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                    </div>
+                    <h3 class="v4-title">Termin vereinbaren</h3>
+                    <p class="v4-text">Unser Kfz-Spezialist besichtigt Ihr Auto vor Ort – flexibel an Ihrem Wunschort und Wunschtermin.</p>
+                </div>
+
+                <div class="v4-card">
+                    <span class="v4-num">03</span>
+                    <div class="v4-icon">
+                        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><path d="M6 14h.01M10 14h.01M14 14h.01M18 14h.01"/></svg>
+                    </div>
+                    <h3 class="v4-title">Sofort auszahlen</h3>
+                    <p class="v4-text">Direkter Verkaufsabschluss mit Vertrag. Sie erhalten das Geld bar auf die Hand oder per Blitzüberweisung.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================================
+             VARIATION 5: The Circular Step Rings (Radial Progress)
+             ========================================================== -->
+        <div class="variation-box">
+            <span class="variation-label">Variante 05: Circular Ring Steps</span>
+            <div class="v-header">
+                <span class="v-tag">Kreis-Design</span>
+                <h2 class="v-title">In nur drei Schritten</h2>
+                <p class="v-desc">Gestaltet mit gestrichelten Doppelringen, die sich bei Hover leicht drehen. Sehr modern und technisch versiert.</p>
+            </div>
+            
+            <div class="grid-3">
+                <div class="v5-step">
+                    <div class="v5-ring-outer">
+                        <div class="v5-badge">1</div>
+                        <div class="v5-ring-inner">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        </div>
+                    </div>
+                    <h3 class="v5-title">1. Anfrage</h3>
+                    <p class="v5-text">Senden Sie uns eine Anfrage per Onlineformular oder rufen Sie uns unkompliziert an.</p>
+                </div>
+
+                <div class="v5-step">
+                    <div class="v5-ring-outer">
+                        <div class="v5-badge">2</div>
+                        <div class="v5-ring-inner">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                        </div>
+                    </div>
+                    <h3 class="v5-title">2. Bewertung</h3>
+                    <p class="v5-text">Wir bewerten Ihr Auto kostenlos und machen ein unverbindliches Angebot direkt bei Ihnen.</p>
+                </div>
+
+                <div class="v5-step">
+                    <div class="v5-ring-outer">
+                        <div class="v5-badge">3</div>
+                        <div class="v5-ring-inner">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><path d="M6 14h.01M10 14h.01M14 14h.01M18 14h.01"/></svg>
+                        </div>
+                    </div>
+                    <h3 class="v5-title">3. Verkauf</h3>
+                    <p class="v5-text">Erhalten Sie Ihr Geld sofort bar oder als Echtzeit-Überweisung vor Ort ausgezahlt.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================================
+             VARIATION 6: The Connected Chevron Flow (Clip-path arrows)
+             ========================================================== -->
+        <div class="variation-box">
+            <span class="variation-label">Variante 06: Flow Chevrons (Flow-Verbindung)</span>
+            <div class="v-header">
+                <span class="v-tag">Flow-Leiste</span>
+                <h2 class="v-title">Unser Ankaufsprozess</h2>
+                <p class="v-desc">Karten mit integrierten Pfeil-Elementen, die dem Auge zeigen, welcher Schritt auf welchen folgt.</p>
+            </div>
+            
+            <div class="v6-grid">
+                <div class="v6-step">
+                    <span class="v6-badge">Schritt 1</span>
+                    <h3 class="v6-title">Kontaktaufnahme</h3>
+                    <p class="v6-text">Kontaktieren Sie uns telefonisch oder senden Sie uns Ihre Daten über die Homepage.</p>
+                </div>
+
+                <div class="v6-step">
+                    <span class="v6-badge">Schritt 2</span>
+                    <h3 class="v6-title">Fahrzeugschätzung</h3>
+                    <p class="v6-text">Wir besuchen Sie kurzfristig vor Ort, um den optimalen Marktwert zu ermitteln.</p>
+                </div>
+
+                <div class="v6-step">
+                    <span class="v6-badge">Schritt 3</span>
+                    <h3 class="v6-title">Auszahlung & Abholung</h3>
+                    <p class="v6-text">Erhalt des Kaufbetrags per sofortige Auszahlung und kostenlose Fahrzeug-Abholung.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================================
+             VARIATION 7: Minimalist Gold Accent Cards (Underlined)
+             ========================================================== -->
+        <div class="variation-box">
+            <span class="variation-label">Variante 07: Minimalist Gold Accent (Underlined)</span>
+            <div class="v-header">
+                <span class="v-tag">Elegant & Simpel</span>
+                <h2 class="v-title">Wie Sie Ihr Auto verkaufen</h2>
+                <p class="v-desc">Sehr sauberer, kartenbasierter Entwurf ohne Icons. Setzt auf elegante Schriftgrößen und goldene Expansionslinien.</p>
+            </div>
+            
+            <div class="grid-3">
+                <div class="v7-card">
+                    <span class="v7-number">01.</span>
+                    <div class="v7-line"></div>
+                    <h3 class="v7-title">Anfrage senden</h3>
+                    <p class="v7-text">Teilen Sie uns Marke, Modell und Zustand Ihres Autos mit – schnell und unkompliziert.</p>
+                </div>
+
+                <div class="v7-card">
+                    <span class="v7-number">02.</span>
+                    <div class="v7-line"></div>
+                    <h3 class="v7-title">Kostenloses Angebot</h3>
+                    <p class="v7-text">Nach einer Begutachtung vor Ort erhalten Sie von uns ein faires und verbindliches Angebot.</p>
+                </div>
+
+                <div class="v7-card">
+                    <span class="v7-number">03.</span>
+                    <div class="v7-line"></div>
+                    <h3 class="v7-title">Direktes Bargeld</h3>
+                    <p class="v7-text">Sie erhalten den vereinbarten Betrag bar auf die Hand und wir melden das Auto für Sie ab.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================================
+             VARIATION 8: Floating Badges & Dark Cards (Contrast theme)
+             ========================================================== -->
+        <div class="variation-box">
+            <span class="variation-label">Variante 08: Floating Badges & Dark Cards</span>
+            <div class="v-header">
+                <span class="v-tag">Premium Dunkel</span>
+                <h2 class="v-title">Der Ablauf bei Kfz Handel Tariko</h2>
+                <p class="v-desc">Für maximalen Kontrast: Dunkle Schieferkarten mit fließenden Farbverlaufs-Badges, die aus der Karte herausragen.</p>
+            </div>
+            
+            <div class="grid-3">
+                <div class="v8-card">
+                    <div class="v8-badge">1</div>
+                    <div class="v8-icon-container">
+                        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </div>
+                    <h3 class="v8-title">Erstkontakt aufnehmen</h3>
+                    <p class="v8-text">Einfach anrufen, WhatsApp-Nachricht senden oder das Bewertungsformular ausfüllen.</p>
+                </div>
+
+                <div class="v8-card">
+                    <div class="v8-badge">2</div>
+                    <div class="v8-icon-container">
+                        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                    </div>
+                    <h3 class="v8-title">Vor-Ort-Termin sichern</h3>
+                    <p class="v8-text">Wir begutachten Ihr Fahrzeug kostenlos bei Ihnen vor Ort und erstellen eine Bewertung.</p>
+                </div>
+
+                <div class="v8-card">
+                    <div class="v8-badge">3</div>
+                    <div class="v8-icon-container">
+                        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><path d="M6 14h.01M10 14h.01M14 14h.01M18 14h.01"/></svg>
+                    </div>
+                    <h3 class="v8-title">Sofortiges Geld erhalten</h3>
+                    <p class="v8-text">Sofortige Barauszahlung oder Bank-Echtzeitüberweisung und kostenfreie Abholung.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================================
+             VARIATION 9: Alternating Column Blocks (Checkerboard)
+             ========================================================== -->
+        <div class="variation-box">
+            <span class="variation-label">Variante 09: Checkerboard Alternating Blocks</span>
+            <div class="v-header">
+                <span class="v-tag">Block-Struktur</span>
+                <h2 class="v-title">In 3 einfachen Schritten</h2>
+                <p class="v-desc">Großformatige Blöcke mit alternierenden Nummernkästen und runden Symbolen für eine übersichtliche und gut lesbare Zeilenstruktur.</p>
+            </div>
+            
+            <div class="v9-container">
+                <div class="v9-block">
+                    <div class="v9-num-box">01</div>
+                    <div class="v9-content-box">
+                        <div class="v9-text-wrapper">
+                            <h3 class="v9-title">1. Anfrage einsenden</h3>
+                            <p class="v9-text">Senden Sie uns unkompliziert Ihre Autodaten per Webformular oder rufen Sie uns direkt an.</p>
+                        </div>
+                        <div class="v9-icon">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="v9-block v9-block-alt">
+                    <div class="v9-num-box">02</div>
+                    <div class="v9-content-box">
+                        <div class="v9-text-wrapper">
+                            <h3 class="v9-title">2. Schnelle Bewertung vor Ort</h3>
+                            <p class="v9-text">Unser Experte bewertet Ihr Fahrzeug direkt vor Ort vollkommen kostenfrei und unverbindlich.</p>
+                        </div>
+                        <div class="v9-icon">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="v9-block">
+                    <div class="v9-num-box">03</div>
+                    <div class="v9-content-box">
+                        <div class="v9-text-wrapper">
+                            <h3 class="v9-title">3. Bezahlung & Abtransport</h3>
+                            <p class="v9-text">Sie erhalten Ihr Geld direkt in bar oder Echtzeitüberweisung. Die Abmeldung und den Transport übernehmen wir.</p>
+                        </div>
+                        <div class="v9-icon">
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><path d="M6 14h.01M10 14h.01M14 14h.01M18 14h.01"/></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================================
+             VARIATION 10: The Interactive Vertical Step Indicators
+             ========================================================== -->
+        <div class="variation-box" style="margin-bottom: 40px;">
+            <span class="variation-label">Variante 10: Interactive Tabbed Display</span>
+            <div class="v-header">
+                <span class="v-tag">Interaktiv</span>
+                <h2 class="v-title">Wie einfach es funktioniert</h2>
+                <p class="v-desc">Kombiniert Navigations-Tabs mit einem zentralen Anzeige-Fenster. Perfekt für einen interaktiven, modernen Web-App-Look.</p>
+            </div>
+            
+            <div class="v10-split">
+                <div class="v10-nav">
+                    <div class="v10-tab active" onclick="showStep(1, this)">
+                        <div class="v10-tab-num">1</div>
+                        <span class="v10-tab-title">Kontakt aufnehmen</span>
+                    </div>
+                    <div class="v10-tab" onclick="showStep(2, this)">
+                        <div class="v10-tab-num">2</div>
+                        <span class="v10-tab-title">Bewertung vor Ort</span>
+                    </div>
+                    <div class="v10-tab" onclick="showStep(3, this)">
+                        <div class="v10-tab-num">3</div>
+                        <span class="v10-tab-title">Geld & Übergabe</span>
+                    </div>
+                </div>
+
+                <div class="v10-display-box">
+                    <div id="step-content-1">
+                        <div class="v10-display-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        </div>
+                        <h3 class="v10-display-title">1. Kontakt aufnehmen</h3>
+                        <p class="v10-display-text">Kontaktieren Sie uns telefonisch, per WhatsApp oder über unser Onlineformular. Wir benötigen nur wenige grundlegende Objektdaten Ihres Autos, um direkt eine erste Einschätzung zu geben.</p>
+                    </div>
+
+                    <div id="step-content-2" style="display: none;">
+                        <div class="v10-display-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                        </div>
+                        <h3 class="v10-display-title">2. Bewertung vor Ort</h3>
+                        <p class="v10-display-text">Wir vereinbaren kurzfristig einen flexiblen Termin. Unser Fachmann kommt zu Ihnen, prüft das Fahrzeug kostenfrei und unterbreitet Ihnen ein verbindliches Angebot basierend auf dem aktuellen Marktwert.</p>
+                    </div>
+
+                    <div id="step-content-3" style="display: none;">
+                        <div class="v10-display-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><path d="M6 14h.01M10 14h.01M14 14h.01M18 14h.01"/></svg>
+                        </div>
+                        <h3 class="v10-display-title">3. Geld & Übergabe</h3>
+                        <p class="v10-display-text">Wenn Sie unser Angebot annehmen, schließen wir einen Kaufvertrag ab. Sie erhalten das Geld sofort in bar oder als Echtzeit-Überweisung. Den Transport und die Abmeldung übernehmen wir komplett kostenlos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showStep(stepNumber, tabElement) {
+            // Hide all step content divs
+            document.getElementById('step-content-1').style.display = 'none';
+            document.getElementById('step-content-2').style.display = 'none';
+            document.getElementById('step-content-3').style.display = 'none';
+
+            // Show selected step content
+            document.getElementById('step-content-' + stepNumber).style.display = 'block';
+
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.v10-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Add active class to clicked tab
+            tabElement.classList.add('active');
+        }
+    </script>
+</body>
+</html>

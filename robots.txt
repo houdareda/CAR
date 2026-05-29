@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /datenschutzerklarung/
+Disallow: /impressum/
+
+Sitemap: https://www.schrotthandeltariko.de/sitemap.xml
+
